@@ -162,6 +162,8 @@ footer{flex-wrap:wrap}
 .boxes .p3{background:linear-gradient(90deg,#0000 40%,#e3f2e1 40% 60%,#0000 60%),#4a7598}
 .note{margin-top:4px}
 .act{background:linear-gradient(#f7f3ec00,#f7f3ec 22%)}
+.ph{flex:1;min-height:0;align-self:stretch;container-type:size;display:grid;place-items:center}
+.ph>.fr{flex:none;width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
 </style>
 </head>
 <body>
@@ -335,7 +337,7 @@ const STEPS=(()=>{let o='';for(let i=0;i<13;i++){const x=12+i*21,y=20+(i%2?6:-5)
 const show=()=>{const k=letter(),p=$('paper');paintTheme(p,k.p|0);
   const leaf=el('div','leaf'),lp=el('div','pg lp'),cov=el('div','cov'),rp=el('div','pg rp'),tx=el('div','txt'),faces=[[k.a,'받는 사람'],[k.b,'보내는 사람']].filter(f=>f[0]);
   let art1=k.photo;if(!art1&&!faces.length){const q=document.createElement('canvas'),z=Math.min(cv.width,740*S*dpr);q.width=q.height=700;q.getContext('2d').drawImage(cv,(cv.width-z)/2,Math.max(0,(OY+20*S)*dpr),z,z,0,0,700,700);art1=q.toDataURL('image/jpeg',.85)}
-  if(art1){const f=el('div','fr');f.innerHTML=SPRIG+(faces.length?'':SPRIG);f.prepend(pic(art1,k.photo?'추억 사진':'크리스마스 트리'));lp.append(f)}
+  if(art1){const f=el('div','fr');f.innerHTML=SPRIG+(faces.length?'':SPRIG);f.prepend(pic(art1,k.photo?'추억 사진':'크리스마스 트리'));const ph=el('div','ph');ph.append(f);lp.append(ph)}
   if(faces.length){const l=el('div','lk');for(const f of faces)l.append(pic(...f));lp.append(l)}
   if(art1)lp.append(el('p','cap','Christmas 2026'));
   cov.innerHTML=EMB+'<b>Merry Christmas</b>';if(k.to)cov.append(el('span','','To. '+k.to));
